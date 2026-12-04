@@ -1,0 +1,131 @@
+.sensors__summary {
+  margin: 0 0 1rem;
+}
+
+.sensors__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.sensors__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.sensors__controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.sensors__controls select,
+.sensors__controls input {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid #c9d1d9;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+
+.sensors__button {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #17703a;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sensors__button:hover {
+  background: #125c30;
+}
+
+.sensors__message {
+  min-height: 1.5rem;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.sensors__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .sensors__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sensors__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sensor-card {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-left-width: 6px;
+  border-radius: 8px;
+}
+
+.sensor-card__title {
+  margin: 0 0 0.5rem;
+}
+
+.sensor-card__list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.sensor-card__list dt {
+  font-weight: 600;
+}
+
+.sensor-card__list dd {
+  margin: 0;
+}
+
+.sensor-card__meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #5b6573;
+}
+
+.sensor-card.normal {
+  border-left-color: #2e8b57;
+}
+
+.sensor-card.warning {
+  border-left-color: #e0a400;
+}
+
+.sensor-card.critical {
+  border-left-color: #c62828;
+}
+
+.sensor-card.normal dd:last-of-type {
+  color: #1b6e3f;
+}
+
+.sensor-card.warning dd:last-of-type {
+  color: #8a6100;
+}
+
+.sensor-card.critical dd:last-of-type {
+  color: #b71c1c;
+}

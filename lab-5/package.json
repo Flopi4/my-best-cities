@@ -1,0 +1,13 @@
+{
+  "name": "my-best-cities",
+  "version": "3.0.0",
+  "description": "Мої 3 найкращі міста світу — адаптивна верстка (Flexbox, CSS Grid, SCSS)",
+  "private": true,
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass --no-source-map scss/main.scss css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

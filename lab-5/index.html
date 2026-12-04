@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мої 3 найкращі міста світу — Головна</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sensors.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="header__title">Мої 3 найкращі міста світу</h1>
+      <nav class="nav" aria-label="Головна навігація">
+        <a class="nav__link" href="index.html" aria-current="page">Головна</a>
+        <a class="nav__link" href="city-sofia.html">Софія</a>
+        <a class="nav__link" href="city-budapest.html">Будапешт</a>
+        <a class="nav__link" href="city-zagreb.html">Загреб</a>
+        <a class="nav__link" href="form.html">Запропонувати місто</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main">
+    <section class="hero">
+      <div class="hero__text">
+        <h2 class="hero__title">Вітаю в моєму блозі!</h2>
+        <p>Я люблю подорожувати та відкривати нові місця. У цьому блозі я зібрав три міста, які вразили мене найбільше, і пояснив, чим саме.</p>
+        <p>Також ви можете запропонувати власне місто для наступного рейтингу через <a href="form.html">форму</a>.</p>
+        <p><a class="button" href="#rating">Переглянути рейтинг</a></p>
+      </div>
+      <div class="hero__image">
+        <img src="images/city-sofia.jpg" alt="Вид згори на старовинну церкву й місто в долині серед осінніх лісів на заході сонця" width="1200" height="733">
+      </div>
+    </section>
+
+    <section class="section" id="rating">
+      <h2>Мій рейтинг</h2>
+      <div class="rating-grid">
+        <article class="card">
+          <h3 class="card__title">1. Софія (Болгарія)</h3>
+          <img class="card__image" src="images/city-sofia.jpg" alt="Вид згори на старовинну церкву й місто в долині серед осінніх лісів на заході сонця" width="1200" height="733" loading="lazy">
+          <p class="card__text">Столиця Болгарії біля підніжжя гори Вітоша: затишне місто з давньою історією та гарними парками.</p>
+          <p class="card__link"><a href="city-sofia.html">Детальніше про Софію</a></p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">2. Будапешт (Угорщина)</h3>
+          <img class="card__image" src="images/city-budapest.jpg" alt="Бірюзове гірське озеро, оточене зеленими схилами та засніженими вершинами" width="1200" height="750" loading="lazy">
+          <p class="card__text">Столиця Угорщини на берегах Дунаю: величні палаци, термальні купальні та жива нічна атмосфера.</p>
+          <p class="card__link"><a href="city-budapest.html">Детальніше про Будапешт</a></p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">3. Загреб (Хорватія)</h3>
+          <img class="card__image" src="images/city-zagreb.jpg" alt="Кам'яні мури старого міста з червоними дахами на узбережжі Адріатичного моря" width="1200" height="800" loading="lazy">
+          <p class="card__text">Столиця Хорватії з австро-угорською архітектурою, кав'ярнями та затишним Верхнім містом.</p>
+          <p class="card__link"><a href="city-zagreb.html">Детальніше про Загреб</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="numbers">
+      <h2>Блог у цифрах</h2>
+      <ul class="monitoring-grid">
+        <li class="stat"><strong class="stat__value">3</strong><span class="stat__label">міста в рейтингу</span></li>
+        <li class="stat"><strong class="stat__value">3</strong><span class="stat__label">країни</span></li>
+        <li class="stat"><strong class="stat__value">15</strong><span class="stat__label">визначних місць</span></li>
+        <li class="stat"><strong class="stat__value">9</strong><span class="stat__label">цікавих фактів</span></li>
+        <li class="stat"><strong class="stat__value">5 з 5</strong><span class="stat__label">найвища оцінка</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="directions">
+      <h2>Що можна зробити на сайті</h2>
+      <div class="services-grid">
+        <article class="card">
+          <h3 class="card__title">Дізнатися про місто</h3>
+          <p class="card__text">Короткі характеристики, цікаві факти та причини, чому місто потрапило до рейтингу.</p>
+          <p class="card__link"><a href="city-sofia.html">Почати з Софії</a></p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Обрати маршрут</h3>
+          <p class="card__text">Для кожного міста наведено п'ять визначних місць, які варто побачити.</p>
+          <p class="card__link"><a href="city-budapest.html">Дивитися Будапешт</a></p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Порівняти оцінки</h3>
+          <p class="card__text">Підсумкова таблиця допомагає швидко побачити оцінки та головні пам'ятки міст.</p>
+          <p class="card__link"><a href="#compare">До таблиці</a></p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Запропонувати місто</h3>
+          <p class="card__text">Розкажіть, яке місто варто додати до наступного рейтингу, через просту форму.</p>
+          <p class="card__link"><a href="form.html">Відкрити форму</a></p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="warning" aria-labelledby="warning-title">
+      <h2 id="warning-title">Важливо</h2>
+      <p>Оцінки в рейтингу суб'єктивні: вони відображають мої особисті враження від поїздок, а не офіційний чи статистичний рейтинг. Перед подорожжю перевіряйте актуальну інформацію про вимоги до в'їзду та години роботи пам'яток.</p>
+    </aside>
+
+    <section class="section" id="compare">
+      <h2>Порівняння міст</h2>
+      <div class="table-wrapper">
+        <table class="table">
+          <caption>Підсумкова таблиця рейтингу</caption>
+          <thead>
+            <tr>
+              <th scope="col">Місто</th>
+              <th scope="col">Країна</th>
+              <th scope="col">Оцінка</th>
+              <th scope="col">Головна пам'ятка</th>
+              <th scope="col">Цікавий факт</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Софія</th>
+              <td>Болгарія</td>
+              <td>5 з 5</td>
+              <td>Собор Олександра Невського</td>
+              <td>Столицею Болгарії є з 1879 року</td>
+            </tr>
+            <tr>
+              <th scope="row">Будапешт</th>
+              <td>Угорщина</td>
+              <td>5 з 5</td>
+              <td>Будівля Парламенту</td>
+              <td>Сучасне місто утворилося 1873 року</td>
+            </tr>
+            <tr>
+              <th scope="row">Загреб</th>
+              <td>Хорватія</td>
+              <td>4 з 5</td>
+              <td>Площа бана Єлачича</td>
+              <td>Складається з Верхнього та Нижнього міста</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__text">
+        <p>Автор: Процака Максим</p>
+        <p>Лабораторна робота 3, дисципліна «WEB-програмування», 2026</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навігація у підвалі">
+        <a href="index.html">Головна</a>
+        <a href="form.html">Запропонувати місто</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
