@@ -1,0 +1,184 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// ----- Кнопки -----
+.button {
+  display: inline-block;
+  padding: v.$space-sm v.$space-lg;
+  color: v.$color-white;
+  font-weight: bold;
+  text-decoration: none;
+  background: v.$color-primary;
+  border: 0;
+  border-radius: v.$radius;
+  cursor: pointer;
+
+  &:hover {
+    background: v.$color-primary-dark;
+  }
+
+  &--secondary {
+    color: v.$color-text;
+    background: v.$color-border;
+
+    &:hover {
+      background: v.$color-muted;
+    }
+  }
+}
+
+// ----- Картки -----
+.card {
+  @include m.card;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: v.$radius;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &__link {
+    margin: auto 0 0;
+  }
+}
+
+// ----- Сітки карток (Grid через mixin) -----
+.rating-grid {
+  @include m.responsive-grid(2, 3);
+}
+
+.monitoring-grid {
+  @include m.responsive-grid(2, 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-grid {
+  @include m.responsive-grid(2, 4);
+}
+
+// ----- Блок «Блог у цифрах» -----
+.stat {
+  @include m.card;
+  @include m.flex-center;
+  flex-direction: column;
+  text-align: center;
+
+  &__value {
+    color: v.$color-primary;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  &__label {
+    color: v.$color-muted;
+  }
+}
+
+// ----- Банер попередження -----
+.warning {
+  width: 100%;
+  margin-bottom: v.$space-xl;
+  padding: v.$space-md;
+  background: v.$color-danger-bg;
+  border: 1px solid v.$color-danger;
+  border-radius: v.$radius;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ----- Таблиця -----
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+
+  caption {
+    padding: v.$space-sm v.$space-md;
+    color: v.$color-muted;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: v.$space-sm v.$space-md;
+    text-align: left;
+    border-bottom: 1px solid v.$color-border;
+  }
+
+  th {
+    color: v.$color-white;
+    background: v.$color-primary-dark;
+  }
+}
+
+// ----- Сторінка міста: блоки -----
+.city__section {
+  @include m.card;
+
+  ul,
+  ol {
+    margin: 0;
+    padding-left: v.$space-lg;
+  }
+}
+
+// ----- Форма -----
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: v.$space-md;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: v.$space-sm;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius;
+  }
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-md;
+  align-items: center;
+
+  .agree {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}

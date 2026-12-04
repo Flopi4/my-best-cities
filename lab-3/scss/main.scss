@@ -1,0 +1,6 @@
+// Точка входу. Часткові файли (partials) підключаються через @use.
+@use "variables";
+@use "mixins";
+@use "base";
+@use "layout";
+@use "components";
