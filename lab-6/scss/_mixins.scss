@@ -1,0 +1,44 @@
+@use "variables" as v;
+
+// Media query для Mobile First (min-width)
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Центрування за допомогою Flexbox
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Контейнер зі спільною максимальною шириною
+@mixin container {
+  width: min(100% - v.$container-gutter, v.$container-max);
+  margin-inline: auto;
+}
+
+// Візуальний вигляд картки
+@mixin card {
+  padding: v.$space-lg;
+  background: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+}
+
+// Адаптивна сітка: 1 колонка -> tablet -> desktop
+@mixin responsive-grid($tablet-cols, $desktop-cols) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat($tablet-cols, 1fr);
+  }
+
+  @include respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat($desktop-cols, 1fr);
+  }
+}
