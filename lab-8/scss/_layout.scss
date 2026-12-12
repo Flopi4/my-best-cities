@@ -1,0 +1,196 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.container {
+  @include m.container;
+}
+
+.main {
+  padding-block: v.$space-xl;
+}
+
+.section {
+  margin-bottom: v.$space-xl;
+}
+
+// ----- Header і навігація (Flexbox) -----
+.header {
+  color: v.$color-white;
+  background: v.$color-primary-dark;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-md;
+    padding-block: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: v.$space-sm v.$space-lg;
+  }
+
+  &__link {
+    color: v.$color-white;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current="page"] {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ----- Hero (Grid) -----
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+  margin-bottom: v.$space-xl;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  &__title {
+    margin: 0 0 v.$space-md;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+  }
+
+  &__image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: v.$radius;
+  }
+}
+
+// ----- Сторінка міста (Grid) -----
+.city {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__title,
+  &__figure,
+  &__links {
+    margin: 0;
+
+    @include m.respond-to(v.$bp-tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__figure img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: v.$radius;
+  }
+
+  &__figure figcaption {
+    margin-top: v.$space-sm;
+    color: v.$color-muted;
+    font-size: 0.9rem;
+  }
+}
+
+// ----- Форма (Grid) -----
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-md;
+  }
+
+  @include m.respond-to(v.$bp-tablet) {
+    &__fields {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__description {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+
+    &__description {
+      grid-column: auto;
+    }
+  }
+
+  &__actions {
+    @include m.respond-to(v.$bp-desktop) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// ----- Footer (Flexbox) -----
+.footer {
+  color: v.$color-white;
+  background: v.$color-footer;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-lg;
+    padding-block: v.$space-lg;
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  &__text p {
+    margin: 0;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-sm;
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: v.$space-sm v.$space-lg;
+    }
+
+    a {
+      color: v.$color-white;
+    }
+  }
+}
