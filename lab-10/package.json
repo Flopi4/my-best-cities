@@ -1,0 +1,14 @@
+{
+  "name": "acoustic-watch-server",
+  "version": "1.0.0",
+  "description": "Express API for the Acoustic Watch project",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
