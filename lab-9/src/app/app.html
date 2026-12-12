@@ -1,0 +1,137 @@
+<main class="page-shell">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">МІСЬКА СИСТЕМА МОНІТОРИНГУ</p>
+      <h1>Акустична варта</h1>
+      <p class="hero-description">Стежте за рівнем шуму та станом датчиків у районах Львова.</p>
+    </div>
+    <div class="hero-summary" aria-label="Статистика датчиків">
+      <div>
+        <strong>{{ activeSensorCount }}</strong>
+        <span>активних</span>
+      </div>
+      <div>
+        <strong>{{ sensors.length }}</strong>
+        <span>усього</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-grid">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <p class="section-label">КЕРУВАННЯ</p>
+      <h2 id="form-title">Додати датчик</h2>
+      <p class="panel-description">Внесіть нову точку моніторингу до міського списку.</p>
+
+      <form (ngSubmit)="addSensor()" novalidate>
+        <label for="sensor-name">Назва або локація</label>
+        <input
+          id="sensor-name"
+          name="sensorName"
+          type="text"
+          placeholder="Наприклад, Площа Ринок"
+          autocomplete="off"
+          required
+          [(ngModel)]="sensorName"
+        />
+
+        <label for="sensor-district">Район</label>
+        <input
+          id="sensor-district"
+          name="district"
+          type="text"
+          placeholder="Наприклад, Галицький"
+          autocomplete="off"
+          required
+          [(ngModel)]="district"
+        />
+
+        <label for="sensor-noise">Рівень шуму, дБ</label>
+        <input
+          id="sensor-noise"
+          name="noiseLevel"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="Наприклад, 62"
+          required
+          [(ngModel)]="noiseLevel"
+        />
+
+        @if (formError) {
+          <p class="form-error" role="alert">{{ formError }}</p>
+        }
+
+        <button class="primary-button" type="submit">
+          <span aria-hidden="true">+</span>
+          Додати до списку
+        </button>
+      </form>
+    </section>
+
+    <section class="panel sensors-panel" aria-labelledby="sensors-title">
+      <div class="list-heading">
+        <div>
+          <p class="section-label">ПОТОЧНИЙ МОНІТОРИНГ</p>
+          <h2 id="sensors-title">Датчики шуму</h2>
+        </div>
+        <span class="total-badge">{{ sensors.length }} у списку</span>
+      </div>
+
+      <div class="sensor-grid">
+        @for (sensor of sensors; track sensor.id) {
+          <article class="sensor-card" [class.sensor-card-inactive]="sensor.status === 'inactive'">
+            <div class="card-heading">
+              <div>
+                <p class="sensor-id">ДАТЧИК №{{ sensor.id }}</p>
+                <h3>{{ sensor.name }}</h3>
+                <p class="district-name">{{ sensor.district }} район</p>
+              </div>
+              <span
+                class="status-badge"
+                [class.status-badge-inactive]="sensor.status === 'inactive'"
+              >
+                {{ sensor.status === 'active' ? 'Активний' : 'Неактивний' }}
+              </span>
+            </div>
+
+            <div class="noise-reading">
+              <span>Рівень шуму</span>
+              <strong>{{ sensor.noiseLevel }} <small>дБ</small></strong>
+            </div>
+            <div class="card-actions">
+              <button
+                class="secondary-button"
+                type="button"
+                (click)="toggleSensorStatus(sensor.id)"
+                [attr.aria-label]="
+                  (sensor.status === 'active' ? 'Вимкнути' : 'Увімкнути') + ' датчик ' + sensor.name
+                "
+              >
+                {{ sensor.status === 'active' ? 'Вимкнути' : 'Увімкнути' }}
+              </button>
+              <button
+                class="delete-button"
+                type="button"
+                (click)="removeSensor(sensor.id)"
+                [attr.aria-label]="'Видалити датчик ' + sensor.name"
+              >
+                Видалити
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <h3>Датчиків поки немає</h3>
+            <p>Додайте перший датчик за допомогою форми.</p>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <span>Акустична варта</span>
+    <span>Дані зберігаються лише під час поточного сеансу.</span>
+  </footer>
+</main>
