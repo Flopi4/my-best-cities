@@ -1,0 +1,48 @@
+.sensors__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .sensors__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sensors__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sensors__message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5b6573;
+}
+
+.sensor-card {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-left: 6px solid #c9d1d9;
+  border-radius: 8px;
+}
+
+.sensor-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.sensor-card p {
+  margin: 0.25rem 0;
+}
+
+.sensor-card--active {
+  border-left-color: #2e8b57;
+}
+
+.sensor-card--inactive {
+  border-left-color: #8a94a3;
+  background: #f1f3f5;
+}
