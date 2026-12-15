@@ -4,7 +4,8 @@
   "description": "Express API for the Acoustic Watch project",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
   },
   "private": true,
   "type": "module",
